@@ -59,8 +59,7 @@ const translations = {
     },
     about: {
       title: 'Sobre Mí',
-      subtitle: 'Conoce mi historia',
-      skills: 'Conocimientos',
+      storyTitle: 'Mi enfoque',
       techStack: 'Stack Tecnológico',
       experience: 'Educación',
       education: 'Educación',
@@ -68,16 +67,18 @@ const translations = {
       courses: 'Cursos',
       languages: 'Idiomas',
       tools: 'Herramientas',
-      knowledgeAreasList: [
-        { title: 'Análisis y diseño de software', description: 'Requisitos, modelado de sistemas, diseño de soluciones y reglas de negocio.' },
-        { title: 'Diseño y modelado de bases de datos', description: 'Modelo entidad-relación, normalización, diseño de esquemas y relaciones.' },
-        { title: 'Arquitectura y diseño de aplicaciones', description: 'Separación de responsabilidades, modularidad, organización del código, autenticación, autorización y gestión de roles y permisos.' },
-        { title: 'Análisis de datos, estadística y probabilidad', description: 'Análisis exploratorio de datos, estadística descriptiva, cálculo de probabilidades e interpretación de resultados.' },
-        { title: 'Desarrollo e integración de APIs', description: 'Comunicación entre sistemas, contratos de datos e integración de servicios.' },
-        { title: 'Testing y validación de calidad', description: 'Pruebas funcionales, detección de errores y validación de requisitos.' },
-        { title: 'Estructuras de datos y algoritmos', description: 'Resolución de problemas, complejidad algorítmica y eficiencia.' },
-        { title: 'Sistemas operativos y arquitectura de computadoras', description: 'Fundamentos de ejecución de programas, procesos y recursos del sistema.' }
+      introLead: 'Me gusta entender el problema antes de escribir código: analizar el contexto, ordenar las ideas y buscar la solución más simple que funcione.',
+      introBody: 'Trabajo con foco en la claridad, el rendimiento y la experiencia de quien usa el producto. Disfruto los proyectos donde puedo participar de principio a fin, desde el modelado de datos hasta la interfaz.',
+      focusTitle: 'Áreas de trabajo',
+      focusList: [
+        { title: 'Desarrollo Full Stack', description: 'APIs, paneles de administración y aplicaciones web completas.' },
+        { title: 'Bases de datos', description: 'Modelado, normalización y consultas eficientes.' },
+        { title: 'Arquitectura', description: 'Código modular, autenticación y gestión de roles.' },
+        { title: 'Análisis de datos', description: 'Estadística aplicada e interpretación de resultados.' }
       ],
+      languagesTitle: 'Idiomas',
+      beyondTitle: 'Fuera del código',
+      beyondText: 'videojuegos, libros y nuevas tecnologías.',
       featuredProjects: 'Proyectos Destacados',
       otherProjects: 'Otros Proyectos',
       moreWork: '¿Quieres ver más de mi trabajo?',
@@ -89,24 +90,13 @@ const translations = {
       sending: 'Enviando...',
       coursesStats: 'Cursos',
       yearsStudying: 'Años estudiando',
-      paragraph1: 'Soy desarrollador Full Stack, graduado de la Tecnicatura Universitaria en Programación en la Universidad Nacional de Salta.',
-      paragraph2: 'A lo largo de mi formación he fortalecido mis capacidades de colaboración en proyectos grupales, comunicación con clientes, estructuración eficiente de sistemas, análisis de datos y al desarrollo de soluciones funcionales.',
-      paragraph3: 'He completado diversos cursos especializados incluyendo Argentina Programa, 1000 Programadores Python, y varias certificaciones en FreeCodeCamp. Mi stack tecnológico incluye Java, Python, Laravel, React, PHP y TypeScript, junto con bases de datos PostgreSQL y MySQL.',
-      paragraph4: 'En mi tiempo libre, suelo estar jugando videojuegos, leyendo libros o aprendiendo sobre nuevas tecnologías.',
-      skillsCategories: {
-        backend: 'Backend',
-        frontend: 'Frontend',
-        databases: 'Bases de Datos',
-        tools: 'Herramientas',
-        languages: 'Lenguajes'
-      },
       languagesList: {
-        english: 'Inglés Avanzado (C2)',
-        englishLevel: 'C2 / Avanzado',
-        spanish: 'Español Nativo',
+        english: 'Inglés',
+        englishLevel: 'C2 · Avanzado',
+        spanish: 'Español',
         spanishLevel: 'Nativo',
         portuguese: 'Portugués (BR)',
-        portugueseStatus: 'Basico'
+        portugueseStatus: 'Básico'
       }
     },
     education: {
@@ -311,8 +301,7 @@ const translations = {
     },
     about: {
       title: 'About Me',
-      subtitle: 'Know my story',
-      skills: 'Knowledge',
+      storyTitle: 'My approach',
       techStack: 'Tech Stack',
       experience: 'Education',
       education: 'Education',
@@ -320,16 +309,18 @@ const translations = {
       courses: 'Courses',
       languages: 'Languages',
       tools: 'Tools',
-      knowledgeAreasList: [
-        { title: 'Software analysis and design', description: 'Requirements, system modeling, solution design, and business rules.' },
-        { title: 'Database design and modeling', description: 'Entity-relationship modeling, normalization, schema design, and relationships.' },
-        { title: 'Application architecture and design', description: 'Separation of concerns, modularity, code organization, authentication, authorization, and role and permission management.' },
-        { title: 'Data analysis, statistics, and probability', description: 'Exploratory data analysis, descriptive statistics, probability calculations, and interpretation of results.' },
-        { title: 'API development and integration', description: 'Communication between systems, data contracts, and service integration.' },
-        { title: 'Testing and quality assurance', description: 'Functional testing, error detection, and requirements validation.' },
-        { title: 'Data structures and algorithms', description: 'Problem solving, algorithmic complexity, and efficiency.' },
-        { title: 'Operating systems and computer architecture', description: 'Fundamentals of program execution, processes, and system resources.' }
+      introLead: 'I like to understand the problem before writing code: analyze the context, sort out the ideas and look for the simplest solution that works.',
+      introBody: 'I focus on clarity, performance and the experience of the person using the product. I especially enjoy projects where I can be involved from start to finish, from data modeling to the interface.',
+      focusTitle: 'Areas of work',
+      focusList: [
+        { title: 'Full Stack development', description: 'APIs, admin panels and complete web applications.' },
+        { title: 'Databases', description: 'Modeling, normalization and efficient queries.' },
+        { title: 'Architecture', description: 'Modular code, authentication and role management.' },
+        { title: 'Data analysis', description: 'Applied statistics and interpretation of results.' }
       ],
+      languagesTitle: 'Languages',
+      beyondTitle: 'Beyond code',
+      beyondText: 'video games, books and new technologies.',
       featuredProjects: 'Featured Projects',
       otherProjects: 'Other Projects',
       moreWork: 'Want to see more of my work?',
@@ -341,24 +332,13 @@ const translations = {
       sending: 'Sending...',
       coursesStats: 'Courses',
       yearsStudying: 'Years studying',
-      paragraph1: 'I am a Full Stack developer, graduate at the Universidad Nacional de Salta with a Technical Degree in Programming.',
-      paragraph2: 'Throughout my training I have strengthened my capabilities in group project collaboration, client communication, efficient system structuring, data analysis and functional solution development.',
-      paragraph3: 'I have completed various specialized courses including Argentina Programa, 1000 Programadores Python, and various FreeCodeCamp certifications. My technology stack includes Java, Python, Laravel, React, PHP and TypeScript, along with PostgreSQL and MySQL databases.',
-      paragraph4: 'In my free time, I\'m usually playing video games, reading books or learning about new technologies.',
-      skillsCategories: {
-        backend: 'Backend',
-        frontend: 'Frontend',
-        databases: 'Databases',
-        tools: 'Tools',
-        languages: 'Languages'
-      },
       languagesList: {
-        english: 'Advanced English (C2)',
-        englishLevel: 'C2 / Advanced',
-        spanish: 'Native Spanish',
+        english: 'English',
+        englishLevel: 'C2 · Advanced',
+        spanish: 'Spanish',
         spanishLevel: 'Native',
         portuguese: 'Portuguese (BR)',
-        portugueseStatus: 'Essential'
+        portugueseStatus: 'Basic'
       }
     },
     education: {
