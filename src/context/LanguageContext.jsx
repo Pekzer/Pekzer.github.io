@@ -96,7 +96,7 @@ const translations = {
         spanish: 'Español',
         spanishLevel: 'Nativo',
         portuguese: 'Portugués (BR)',
-        portugueseStatus: 'Básico'
+        portugueseStatus: 'Intermedio'
       }
     },
     education: {
@@ -311,7 +311,7 @@ const translations = {
       tools: 'Tools',
       introLead: 'I believe every project starts with a problem that needs a solution. My approach is to understand the needs, analyze the requirements, and design well-structured software solutions.',
       introBody: 'I aim to combine technical insight with a practical perspective, prioritizing architecture, efficiency, and maintainability to build applications that solve real-world problems and can evolve over time.',
-      focusTitle: 'Areas of work',
+      focusTitle: 'Work Areas',
       focusList: [
         { title: 'Full Stack development', description: 'APIs, admin panels and complete web applications.' },
         { title: 'Databases', description: 'Modeling, normalization and efficient queries.' },
@@ -338,7 +338,7 @@ const translations = {
         spanish: 'Spanish',
         spanishLevel: 'Native',
         portuguese: 'Portuguese (BR)',
-        portugueseStatus: 'Basic'
+        portugueseStatus: 'Intermediate'
       }
     },
     education: {
