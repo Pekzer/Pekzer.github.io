@@ -119,7 +119,7 @@ const translations = {
       role: 'Freelancer',
       company: 'Independiente',
       period: 'Mayo 2023 - presente',
-      description: 'Desarrollo de software a medida para clientes, soporte de servicios IT, diagnóstico de sistemas y mantenimiento de hardware.',
+      description: 'Desarrollo de software a medida para clientes, soporte de servicios IT, diagnóstico de sistemas, capacitación de personal y mantenimiento de hardware.',
       link: '',
       projectsLink: 'Ver proyectos'
     },
@@ -361,7 +361,7 @@ const translations = {
       role: 'Freelancer',
       company: 'Independent',
       period: 'May 2023 - present',
-      description: 'Custom software development for clients, IT services support, system diagnostics, and hardware maintenance.',
+      description: 'Custom software development for clients, IT services support, system diagnostics, staff training and hardware maintenance.',
       link: '',
       projectsLink: 'View projects'
     },
