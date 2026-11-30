@@ -67,8 +67,8 @@ const translations = {
       courses: 'Cursos',
       languages: 'Idiomas',
       tools: 'Herramientas',
-      introLead: 'Me gusta entender el problema antes de escribir código: analizar el contexto, ordenar las ideas y buscar la solución más simple que funcione.',
-      introBody: 'Trabajo con foco en la claridad, el rendimiento y la experiencia de quien usa el producto. Disfruto los proyectos donde puedo participar de principio a fin, desde el modelado de datos hasta la interfaz.',
+      introLead: 'Creo que cada proyecto comienza con un problema que necesita una solución. Mi enfoque consiste en comprender las necesidades, analizar los requerimientos y diseñar soluciones de software bien estructuradas.',
+      introBody: 'Busco combinar una visión técnica con una perspectiva práctica, priorizando la arquitectura, la eficiencia y la mantenibilidad para desarrollar aplicaciones que resuelvan necesidades reales y puedan evolucionar con el tiempo.',
       focusTitle: 'Áreas de trabajo',
       focusList: [
         { title: 'Desarrollo Full Stack', description: 'APIs, paneles de administración y aplicaciones web completas.' },
@@ -309,8 +309,8 @@ const translations = {
       courses: 'Courses',
       languages: 'Languages',
       tools: 'Tools',
-      introLead: 'I like to understand the problem before writing code: analyze the context, sort out the ideas and look for the simplest solution that works.',
-      introBody: 'I focus on clarity, performance and the experience of the person using the product. I especially enjoy projects where I can be involved from start to finish, from data modeling to the interface.',
+      introLead: 'I believe every project starts with a problem that needs a solution. My approach is to understand the needs, analyze the requirements, and design well-structured software solutions.',
+      introBody: 'I aim to combine technical insight with a practical perspective, prioritizing architecture, efficiency, and maintainability to build applications that solve real-world problems and can evolve over time.',
       focusTitle: 'Areas of work',
       focusList: [
         { title: 'Full Stack development', description: 'APIs, admin panels and complete web applications.' },
