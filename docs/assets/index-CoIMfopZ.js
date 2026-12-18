@@ -2,6 +2,7 @@ import{r as ht,a as c,R as pt,H as ft}from"./react-extra-Bj6hns24.js";import{r a
         body.games-fullscreen .reveal,
         body.games-fullscreen .reveal-visible,
         body.games-fullscreen .reveal-done {
+          opacity: 1 !important;
           transform: none !important;
           filter: none !important;
           will-change: auto !important;

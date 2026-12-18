@@ -396,6 +396,7 @@ const Games = () => {
         body.games-fullscreen .reveal,
         body.games-fullscreen .reveal-visible,
         body.games-fullscreen .reveal-done {
+          opacity: 1 !important;
           transform: none !important;
           filter: none !important;
           will-change: auto !important;
