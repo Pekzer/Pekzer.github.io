@@ -1,10 +1,12 @@
 
 import React from 'react';
 import { useLanguage } from '@/context/LanguageContext';
+import useMediaQuery from '@/hooks/useMediaQuery';
 import Reveal, { RevealGroup } from '@/components/Reveal';
 
 const Experience = () => {
   const { t } = useLanguage();
+  const isDesktop = useMediaQuery('(min-width: 768px)');
 
   const experiences = [
     {
@@ -29,6 +31,34 @@ const Experience = () => {
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 bg-pattern-dots opacity-30"
+      />
+
+      {/* Círculos decorativos — ligeros en móvil, completos en desktop */}
+      <div
+        aria-hidden="true"
+        className={`pointer-events-none absolute rounded-full mix-blend-multiply filter bg-portfolio-1 ${
+          isDesktop
+            ? 'top-16 right-10 h-[500px] w-[500px] opacity-20 blur-3xl pulse-intense'
+            : 'top-[18%] -right-8 h-36 w-36 opacity-10 blur-xl'
+        }`}
+      />
+      <div
+        aria-hidden="true"
+        className={`pointer-events-none absolute rounded-full mix-blend-multiply filter bg-portfolio-2 ${
+          isDesktop
+            ? 'bottom-10 left-10 h-[450px] w-[450px] opacity-20 blur-3xl pulse-intense'
+            : 'bottom-[22%] -left-8 h-32 w-32 opacity-10 blur-xl'
+        }`}
+        style={isDesktop ? { animationDelay: '1.5s' } : undefined}
+      />
+      <div
+        aria-hidden="true"
+        className={`pointer-events-none absolute rounded-full mix-blend-multiply filter bg-gradient-to-br from-portfolio-3 to-portfolio-1 ${
+          isDesktop
+            ? 'top-[30%] left-[30%] h-[550px] w-[550px] opacity-10 blur-3xl pulse-intense'
+            : 'top-[52%] right-1/4 h-36 w-36 opacity-10 blur-xl'
+        }`}
+        style={isDesktop ? { animationDelay: '0.75s' } : undefined}
       />
 
       <RevealGroup className="relative z-10 mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">

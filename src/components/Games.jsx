@@ -92,9 +92,9 @@ const Games = () => {
   const { musicOn, sfxOn, toggleMusic, toggleSfx } = useSound();
   const isDesktop = useMediaQuery('(min-width: 1024px)');
   const [active, setActive] = useState('conway');
-  const [isMobileModeOpen, setIsMobileModeOpen] = useState(false);
+  const [isHashModeOpen, setIsHashModeOpen] = useState(false);
   const [isModalOpen, setIsModalOpen] = useState(false);
-  const [hasMobileSession, setHasMobileSession] = useState(false);
+  const [hasGameSession, setHasGameSession] = useState(false);
   const [isPaused, setIsPaused] = useState(false);
   const [flagMode, setFlagMode] = useState(false);
   const [sessionKey, setSessionKey] = useState(0);
@@ -104,7 +104,7 @@ const Games = () => {
   const [modalScale, setModalScale] = useState(1);
   const [modalSize, setModalSize] = useState({ width: 0, height: 0 });
 
-  const isFullscreen = isDesktop ? isModalOpen : isMobileModeOpen;
+  const isFullscreen = isModalOpen || isHashModeOpen;
   const isMobileLayout = isFullscreen && !isDesktop;
   const isFullscreenRef = useRef(isFullscreen);
   isFullscreenRef.current = isFullscreen;
@@ -115,17 +115,15 @@ const Games = () => {
   }, [active]);
 
   useEffect(() => {
-    if (isDesktop) return undefined;
-
-    const syncMobileMode = () => setIsMobileModeOpen(window.location.hash === '#games');
-    syncMobileMode();
-    window.addEventListener('hashchange', syncMobileMode);
-    return () => window.removeEventListener('hashchange', syncMobileMode);
-  }, [isDesktop]);
+    const syncHashMode = () => setIsHashModeOpen(window.location.hash === '#games');
+    syncHashMode();
+    window.addEventListener('hashchange', syncHashMode);
+    return () => window.removeEventListener('hashchange', syncHashMode);
+  }, []);
 
   useEffect(() => {
-    if (isMobileModeOpen) setHasMobileSession(true);
-  }, [isMobileModeOpen]);
+    if (isHashModeOpen) setHasGameSession(true);
+  }, [isHashModeOpen]);
 
   // The game stays mounted (state kept) while switching between inline and fullscreen.
   useEffect(() => {
@@ -148,13 +146,12 @@ const Games = () => {
   }, []);
 
   const closeFullscreen = useCallback(() => {
-    if (isDesktop) {
-      setIsModalOpen(false);
-      return;
+    setIsModalOpen(false);
+    setIsHashModeOpen(false);
+    if (window.location.hash === '#games') {
+      window.history.replaceState(null, '', `${window.location.pathname}${window.location.search}`);
     }
-    setIsMobileModeOpen(false);
-    window.history.replaceState(null, '', `${window.location.pathname}${window.location.search}`);
-  }, [isDesktop]);
+  }, []);
 
   // Shortcuts only fire while the games area is hovered, focused or fullscreen,
   // so typing anywhere else on the page is never hijacked.
@@ -179,7 +176,7 @@ const Games = () => {
   }, [restartGame, togglePause]);
 
   useLayoutEffect(() => {
-    if (!isModalOpen) return;
+    if (!isFullscreen || !isDesktop) return undefined;
     const el = modalContentRef.current;
     if (!el) return;
 
@@ -202,18 +199,18 @@ const Games = () => {
       observer.disconnect();
       window.removeEventListener('resize', measure);
     };
-  }, [isModalOpen]);
+  }, [isFullscreen, isDesktop]);
 
   const ActiveComponent = GAMES.find((g) => g.id === active).Component;
-  const shouldRender = isDesktop || hasMobileSession;
+  const shouldRender = isDesktop || hasGameSession;
   const scaling = isFullscreen && isDesktop;
   const touchLayout = TOUCH_CONTROLS[active] ?? null;
   const sendInput = useCallback((event) => {
     gameInputRef.current?.(event);
   }, []);
   const layoutClass = isMobileLayout
-    ? 'flex flex-1 flex-col gap-3'
-    : 'flex items-start justify-center gap-6';
+    ? 'relative z-10 flex flex-1 flex-col gap-3'
+    : 'relative z-10 flex items-start justify-center gap-6';
   const selectorClass = isMobileLayout
     ? 'flex flex-wrap gap-2 shrink-0'
     : 'flex flex-col gap-2 shrink-0';
@@ -401,6 +398,7 @@ const Games = () => {
         body.games-fullscreen .reveal-done {
           transform: none !important;
           filter: none !important;
+          will-change: auto !important;
           animation: none !important;
         }
         /* Mobile sections opt into content-visibility, which makes them
@@ -416,13 +414,46 @@ const Games = () => {
         tabIndex={0}
         className={`outline-none ${
           isFullscreen
-            ? 'fixed inset-0 z-[10000] flex flex-col overflow-auto bg-light-100 p-4 dark:bg-dark-900'
+            ? `fixed inset-0 z-[10000] flex flex-col overflow-auto p-4 ${
+                isDesktop ? 'bg-pattern-dots' : 'bg-light-100 dark:bg-dark-900'
+              }`
             : isDesktop
               ? 'mt-8'
               : 'hidden'
         }`}
       >
-        <div className={isFullscreen ? 'mb-3 flex items-center justify-between gap-3' : 'hidden'}>
+        {isFullscreen && (
+          <div
+            aria-hidden="true"
+            className="pointer-events-none fixed inset-0 z-0 overflow-hidden"
+          >
+            <div
+              className={`absolute rounded-full mix-blend-multiply filter bg-portfolio-1 ${
+                isDesktop
+                  ? 'top-10 right-10 h-[500px] w-[500px] opacity-20 blur-3xl pulse-intense'
+                  : 'top-[15%] -right-8 h-40 w-40 opacity-10 blur-xl'
+              }`}
+            />
+            <div
+              className={`absolute rounded-full mix-blend-multiply filter bg-portfolio-2 ${
+                isDesktop
+                  ? 'bottom-10 left-10 h-[450px] w-[450px] opacity-20 blur-3xl pulse-intense'
+                  : 'bottom-[20%] -left-8 h-36 w-36 opacity-10 blur-xl'
+              }`}
+              style={isDesktop ? { animationDelay: '1.5s' } : undefined}
+            />
+            <div
+              className={`absolute rounded-full mix-blend-multiply filter bg-gradient-to-br from-portfolio-3 to-portfolio-1 ${
+                isDesktop
+                  ? 'top-[30%] left-[30%] h-[550px] w-[550px] opacity-10 blur-3xl pulse-intense'
+                  : 'top-[50%] right-1/4 h-40 w-40 opacity-10 blur-xl'
+              }`}
+              style={isDesktop ? { animationDelay: '0.75s' } : undefined}
+            />
+          </div>
+        )}
+
+        <div className={isFullscreen ? 'relative z-10 mb-3 flex items-center justify-between gap-3' : 'hidden'}>
           <span className="text-sm font-bold text-light-900 dark:text-white">
             🕹️ {t('nav.games')}
           </span>

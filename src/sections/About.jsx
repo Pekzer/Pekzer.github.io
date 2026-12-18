@@ -37,8 +37,8 @@ const About = () => {
       {/* Fondo decorativo */}
       <div className="absolute inset-0 bg-pattern-grid opacity-40" />
       {/* Círculos decorativos — ligeros en móvil, completos en desktop */}
-      <div className={`absolute rounded-full mix-blend-multiply filter bg-portfolio-1 pointer-events-none ${isDesktop ? 'top-20 right-10 w-[500px] h-[500px] blur-3xl opacity-20 pulse-intense' : 'top-[28%] -right-8 w-36 h-36 blur-xl opacity-15'}`}></div>
-      <div className={`absolute rounded-full mix-blend-multiply filter bg-portfolio-2 pointer-events-none ${isDesktop ? 'bottom-10 left-10 w-[450px] h-[450px] blur-3xl opacity-20 pulse-intense' : 'top-[58%] -left-8 w-32 h-32 blur-xl opacity-12'}`} style={isDesktop ? { animationDelay: '1.5s' } : {}}></div>
+      <div className={`absolute rounded-full mix-blend-multiply filter bg-portfolio-1 pointer-events-none ${isDesktop ? 'top-20 right-10 w-[500px] h-[500px] blur-3xl opacity-20 pulse-intense' : 'top-[28%] -right-8 w-36 h-36 blur-xl opacity-10'}`}></div>
+      <div className={`absolute rounded-full mix-blend-multiply filter bg-portfolio-2 pointer-events-none ${isDesktop ? 'bottom-10 left-10 w-[450px] h-[450px] blur-3xl opacity-20 pulse-intense' : 'top-[58%] -left-8 w-32 h-32 blur-xl opacity-10'}`} style={isDesktop ? { animationDelay: '1.5s' } : {}}></div>
       <div className={`absolute rounded-full mix-blend-multiply filter bg-gradient-to-br from-portfolio-3 to-portfolio-1 pointer-events-none ${isDesktop ? 'top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] blur-3xl opacity-10 pulse-intense' : 'top-[82%] right-1/4 w-40 h-40 blur-xl opacity-10'}`} style={isDesktop ? { animationDelay: '0.5s' } : {}}></div>
 
       <RevealGroup className="relative z-10 mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
@@ -93,7 +93,7 @@ const About = () => {
 
           {/* Idiomas */}
           <Reveal delay={180}>
-            <div className="h-full rounded-xl border border-light-200/80 bg-white p-6 shadow-sm dark:border-dark-700/80 dark:bg-dark-800/70">
+            <div className="h-full rounded-xl border border-light-200/80 bg-white p-6 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-portfolio-1/50 dark:border-dark-700/80 dark:bg-dark-800/70 dark:hover:border-portfolio-1/70">
               <h3 className="flex items-center gap-3 text-xl font-bold text-light-900 dark:text-white">
                 <span
                   aria-hidden="true"
@@ -131,7 +131,7 @@ const About = () => {
 
         {/* Áreas de trabajo */}
         <Reveal className="mt-6" delay={260}>
-          <div className="rounded-xl border border-light-200/80 bg-white p-6 shadow-sm dark:border-dark-700/80 dark:bg-dark-800/70 sm:p-8">
+          <div className="rounded-xl border border-light-200/80 bg-white p-6 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-portfolio-1/50 dark:border-dark-700/80 dark:bg-dark-800/70 dark:hover:border-portfolio-1/70 sm:p-8">
             <h3 className="flex items-center gap-3 text-xl font-bold text-light-900 dark:text-white">
               <span
                 aria-hidden="true"

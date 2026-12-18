@@ -1,13 +1,11 @@
 import React, { useState } from 'react';
 import { useTheme } from '@/context/ThemeContext';
 import { useLanguage } from '@/context/LanguageContext';
-import useMediaQuery from '@/hooks/useMediaQuery';
 import LanguageToggle from '@/components/LanguageToggle';
 
 const Navbar = ({ onNavigate }) => {
   const { isDark, toggleTheme } = useTheme();
   const { t } = useLanguage();
-  const isDesktop = useMediaQuery('(min-width: 1024px)');
   const [isMenuOpen, setIsMenuOpen] = useState(false);
 
   const navItems = [
@@ -29,17 +27,13 @@ const Navbar = ({ onNavigate }) => {
     document.querySelector(href)?.scrollIntoView({ behavior: 'smooth' });
   };
 
-  // On mobile the games section is a dedicated fullscreen view opened by hash.
+  // Opens the games in the dedicated fullscreen view via the #games hash.
   const openGames = () => {
     setIsMenuOpen(false);
-    if (isDesktop) {
-      scrollToSection('#games');
-      return;
-    }
     if (window.location.hash !== '#games') {
       window.history.pushState(null, '', '#games');
-      window.dispatchEvent(new HashChangeEvent('hashchange'));
     }
+    window.dispatchEvent(new HashChangeEvent('hashchange'));
   };
 
   return (
