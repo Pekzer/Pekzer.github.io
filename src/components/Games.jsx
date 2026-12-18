@@ -1,4 +1,5 @@
 import React, { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { createPortal } from 'react-dom';
 import useMediaQuery from '@/hooks/useMediaQuery';
 import { useLanguage } from '@/context/LanguageContext';
 import { useSound } from '@/context/SoundContext';
@@ -390,39 +391,20 @@ const Games = () => {
     </div>
   );
 
-  return (
-    <>
-      <style>{`
-        body.games-fullscreen .reveal,
-        body.games-fullscreen .reveal-visible,
-        body.games-fullscreen .reveal-done {
-          opacity: 1 !important;
-          transform: none !important;
-          filter: none !important;
-          will-change: auto !important;
-          animation: none !important;
-        }
-        /* Mobile sections opt into content-visibility, which makes them
-           containing blocks and would trap the fixed overlay inside them.
-           The same section is raised above the fixed navbar while open. */
-        body.games-fullscreen #education {
-          content-visibility: visible !important;
-          z-index: 60 !important;
-        }
-      `}</style>
-      <div
-        ref={rootRef}
-        tabIndex={0}
-        className={`outline-none ${
-          isFullscreen
-            ? `fixed inset-0 z-[10000] flex flex-col overflow-auto p-4 ${
-                isDesktop ? 'bg-pattern-dots' : 'bg-light-100 dark:bg-dark-900'
-              }`
-            : isDesktop
-              ? 'mt-8'
-              : 'hidden'
-        }`}
-      >
+  const root = (
+    <div
+      ref={rootRef}
+      tabIndex={0}
+      className={`outline-none ${
+        isFullscreen
+          ? `fixed inset-0 z-[10000] flex flex-col overflow-auto p-4 ${
+              isDesktop ? 'bg-pattern-dots' : 'bg-light-100 dark:bg-dark-900'
+            }`
+          : isDesktop
+            ? 'mt-8'
+            : 'hidden'
+      }`}
+    >
         {isFullscreen && (
           <div
             aria-hidden="true"
@@ -469,7 +451,30 @@ const Games = () => {
         </div>
 
         {renderLayout()}
-      </div>
+    </div>
+  );
+
+  return (
+    <>
+      <style>{`
+        body.games-fullscreen .reveal,
+        body.games-fullscreen .reveal-visible,
+        body.games-fullscreen .reveal-done {
+          opacity: 1 !important;
+          transform: none !important;
+          filter: none !important;
+          will-change: auto !important;
+          animation: none !important;
+        }
+        /* Mobile sections opt into content-visibility, which makes them
+           containing blocks and would trap the fixed overlay inside them.
+           The same section is raised above the fixed navbar while open. */
+        body.games-fullscreen #education {
+          content-visibility: visible !important;
+          z-index: 60 !important;
+        }
+      `}</style>
+      {isFullscreen ? createPortal(root, document.body) : root}
     </>
   );
 };
